@@ -114,7 +114,8 @@ StringClass: Paragraph(
 ```
 These are the possible key/value pairs for a text object
 
-- `value`: "`string`": The value of the text in to put on the slide. Can be as long or as short as you want, and will be wrapped to the viewbox it's contained in. Can also contain newlines, unlike traditional strings
+- `value`: "`string`": The value of the text in to put on the slide. Can be as long or as short as you want, and will be wrapped to the viewbox it's contained in. Can also contain newlines, unlike traditional strings. The highlighting query will highlight the value of this key with markdown.
+- `code`: "`string`": Literally exactly the same as `value`, except the syntax highlighting query will look for a `language` value in the object to highlight the `code` value against. (The formatter will automatically change `value` to `code` if there's a `language` value in the object)
 - `align`: (one of `center`, `left`, or `right`): dictates how the text should be aligned if it needs to be wrapped, or is multiline
 - `font_family`: "Fira Code": Currently, the only valid value you can put here is `Fira Code`, I'm still working on loading fonts from the system.
 - `font_size`: {number}: The size of the font to be displayed, by default, it's 48 for Paragraphs, and 64 for Headers
@@ -126,14 +127,14 @@ Here is an example image object
 ```
 TitleImage: Image(
     value: "file://recursion.webp",
-    tint: "rgb(25%, 25%, 25%)",
+    tint: "oklab(30% 0.0 0.0)",
 )
 ```
 
 And here are the supported key/value pairs
 
 - `value`: "{uri}": The URI to an image. Can either be a `file://` URI to an image relative to the presentation file, or it can be an `http://` or `https://` link to an image on the internet.
-- `tint`: "{css color string}": A color that will be multiplied with the image to give it a tint. The color is described by a CSS color string. You can find more information about that [here](https://docs.rs/csscolorparser/latest/csscolorparser/)
+- `tint`: "{css color string}": A color that will be multiplied with the image to give it a tint. The color is described by a CSS color string. You can find more information about that [here](https://developer.chrome.com/articles/high-definition-css-color-guide/)
 
 ## Slides
 
