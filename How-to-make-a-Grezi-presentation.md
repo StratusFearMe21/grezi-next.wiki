@@ -119,6 +119,7 @@ These are the possible key/value pairs for a text object
 - `align`: (one of `center`, `left`, or `right`): dictates how the text should be aligned if it needs to be wrapped, or is multiline
 - `font_family`: "Fira Code": Currently, the only valid value you can put here is `Fira Code`, I'm still working on loading fonts from the system.
 - `font_size`: {number}: The size of the font to be displayed, by default, it's 48 for Paragraphs, and 64 for Headers
+- `source`: A citation for the source of the text, this will cause a footnote to appear with the contents of `source` on any slide that has the text on it. 
 - `language`: "`A programming language`": The programming language of some text, which will have syntax highlighting applied to it. (Note that you must have the [Helix editor](https://github.com/helix-editor/helix) installed for this to work)
 
 ### Images
@@ -128,6 +129,7 @@ Here is an example image object
 TitleImage: Image(
     value: "file://recursion.webp",
     tint: "oklab(30% 0.0 0.0)",
+    source: "AT&T Berkly"
 )
 ```
 
@@ -135,6 +137,7 @@ And here are the supported key/value pairs
 
 - `value`: "{uri}": The URI to an image. Can either be a `file://` URI to an image relative to the presentation file, or it can be an `http://` or `https://` link to an image on the internet.
 - `tint`: "{css color string}": A color that will be multiplied with the image to give it a tint. The color is described by a CSS color string. You can find more information about that [here](https://developer.chrome.com/articles/high-definition-css-color-guide/)
+- `source`: A citation for the source of the image, this will cause a footnote to appear with the contents of `source` on any slide that has the image on it. 
 
 ## Slides
 
@@ -155,5 +158,14 @@ Slides are lists of objects, and where they should go on the screen. These are s
     TitleImage: Size[0],
     WhatIs: ViewBox[0],
     RecursionDef: ViewBox[1]__..,
+}[]
+
+{
+    TitleImage: Size[0],
+    WhatIs| Size[0] _
+        200~,
+        0-,
+    ][1]^^,
+    RecursionDef: ()[0],
 }[]
 ```
