@@ -180,4 +180,4 @@ For a file called `example.grz`, if a `example.grz_citations.html` file is sitti
 <pre>     2016, www.nytimes.com/interactive/2016/12/10/business/media/pizzagate.html. Accessed 28 Jan. </pre>
 <pre>     2024. </pre>
 ```
-The top of the file should have a `<pre>` tag with a `<p style='text-align:center;'>` tag containing the title you want the Works Cited page to have. From there, lines in the citations are delimeted by `<pre></pre>` blocks, which can contain text italicized with `<i></i>` blocks.
+The top of the file should have a `<pre>` tag with a `<p style='text-align:center;'>` tag containing the title you want the Works Cited page to have. From there, lines in the citations are delimeted by `<pre></pre>` blocks, which can contain text, optionally italicized with `<i></i>` blocks.
