@@ -169,3 +169,15 @@ Slides are lists of objects, and where they should go on the screen. These are s
     RecursionDef: ()[0],
 }[]
 ```
+
+## Works Cited Page
+For a file called `example.grz`, if a `example.grz_citations.html` file is sitting next to it, Grezi will automatically generate a Works Cited page. Because I am in high school at the time of writing, the format for this file is a [NoodeTools](https://noodletools.com/) HTML export. If you don't have NoodleTools simply use the following format
+```html
+<pre>
+    <p style='text-align:center;'>Works Cited</p>
+</pre>
+<pre>Aisch, Gregor, et al. "Dissecting the #PizzaGate Conspiracy Theories." <i>The New York Times</i>, 10 Dec. </pre>
+<pre>     2016, www.nytimes.com/interactive/2016/12/10/business/media/pizzagate.html. Accessed 28 Jan. </pre>
+<pre>     2024. </pre>
+```
+The top of the file should have a `<pre>` tag with a `<p style='text-align:center;'>` tag containing the title you want the Works Cited page to have. From there, lines in the citations are delimeted by `<pre></pre>` blocks, which can contain text italicized with `<i></i>` blocks.
