@@ -78,7 +78,10 @@ Here are some example text objects
 
 ```
 Title: Header(
-    value: "Let's talk about Strings",
+    value: "## Let's talk about Strings
+
+Strings are cool!",
+    align: "center"
 )
 
 Subtitle: Paragraph(
@@ -114,7 +117,7 @@ StringClass: Paragraph(
 ```
 These are the possible key/value pairs for a text object
 
-- `value`: "`string`": The value of the text in to put on the slide. Can be as long or as short as you want, and will be wrapped to the viewbox it's contained in. Can also contain newlines, unlike traditional strings. The highlighting query will highlight the value of this key with markdown.
+- `value`: "`string`": The value of the text in to put on the slide. Can be as long or as short as you want, and will be wrapped to the viewbox it's contained in. Can also contain newlines, unlike traditional strings. The value of this key can be multi-paragraph and marked up using [djot](https://djot.net).
 - `code`: "`string`": Literally exactly the same as `value`, except the syntax highlighting query will look for a `language` value in the object to highlight the `code` value against. (The formatter will automatically change `value` to `code` if there's a `language` value in the object)
 - `align`: (one of `center`, `left`, or `right`): dictates how the text should be aligned if it needs to be wrapped, or is multiline
 - `font_family`: "Fira Code": Currently, the only valid value you can put here is `Fira Code`, I'm still working on loading fonts from the system.
